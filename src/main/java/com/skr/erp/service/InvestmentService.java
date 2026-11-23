@@ -105,6 +105,9 @@ public class InvestmentService {
     private void recordCreationPayment(Investment investment, CreateInvestmentRequest request) {
         PaymentMode mode = request.getPaymentMode() != null ? request.getPaymentMode() : PaymentMode.CASH;
         LocalDate date = request.getPaymentDate() != null ? request.getPaymentDate() : LocalDate.now();
+        // todo Default to the invoice's purchase date so a back-dated entry keeps its payment on the same day.
+//        LocalDate date = request.getPaymentDate() != null ? request.getPaymentDate()
+//                : investment.getPurchaseDate() != null ? investment.getPurchaseDate() : LocalDate.now();
         String ref = request.getPaymentReference();
 
         if (investment.getVendor() == null) {
