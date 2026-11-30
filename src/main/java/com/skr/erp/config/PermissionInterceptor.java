@@ -31,7 +31,7 @@ public class PermissionInterceptor implements HandlerInterceptor {
 
     private static final String BEARER = "Bearer ";
     private static final String ROLE_PERMISSIONS_KEY = "ROLE_PERMISSIONS";
-    private static final Set<String> SUPER_ADMIN_SEGMENTS = Set.of("portfolios", "audit-logs");
+    private static final Set<String> SUPER_ADMIN_SEGMENTS = Set.of("portfolios", "audit-logs", "backups");
 
     private final SessionService sessionService;
     private final SystemSettingRepository systemSettingRepository;
